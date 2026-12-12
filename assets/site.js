@@ -34,20 +34,94 @@ document.querySelectorAll("img").forEach((image) => {
   if (image.complete && image.naturalWidth === 0) retryImage(image);
 });
 
-// Screenshot collage: a thumbnail becomes the large picture.
+// Screenshot collage: a thumbnail becomes the large picture, and any picture opens the viewer.
 const stageImage = document.querySelector(".stage img");
-const thumbs = document.querySelectorAll(".thumbs a");
+const thumbs = [...document.querySelectorAll(".thumbs a")];
+const shots = thumbs.length ? thumbs.map((t) => t.getAttribute("href")) : stageImage ? [stageImage.getAttribute("src")] : [];
+let current = 0;
 
-thumbs.forEach((thumb) => {
+function showOnStage(index) {
+  current = index;
+  const thumb = thumbs[index];
+  if (!thumb) return;
+  stageImage.src = thumb.getAttribute("href");
+  stageImage.width = thumb.dataset.width;
+  stageImage.height = thumb.dataset.height;
+  thumbs.forEach((t) => t.removeAttribute("aria-current"));
+  thumb.setAttribute("aria-current", "true");
+}
+
+thumbs.forEach((thumb, index) => {
   thumb.addEventListener("click", (event) => {
     event.preventDefault();
-    stageImage.src = thumb.getAttribute("href");
-    stageImage.width = thumb.dataset.width;
-    stageImage.height = thumb.dataset.height;
-    thumbs.forEach((t) => t.removeAttribute("aria-current"));
-    thumb.setAttribute("aria-current", "true");
+    showOnStage(index);
+    openViewer(index);
   });
 });
+
+// Full-size viewer: buttons either side, arrow keys, Esc or a click outside to close, swipe on phones.
+let viewer, viewerImage, viewerCount;
+
+function buildViewer() {
+  viewer = document.createElement("dialog");
+  viewer.className = "viewer";
+  viewer.setAttribute("aria-label", "Screenshot");
+  const many = shots.length > 1;
+  viewer.innerHTML = `
+    <button class="viewer-close" type="button" aria-label="Close">✕</button>
+    ${many ? '<button class="viewer-prev" type="button" aria-label="Previous screenshot">‹</button>' : ""}
+    <img alt="">
+    ${many ? '<button class="viewer-next" type="button" aria-label="Next screenshot">›</button>' : ""}
+    ${many ? '<p class="viewer-count" aria-live="polite"></p>' : ""}`;
+  document.body.append(viewer);
+  viewerImage = viewer.querySelector("img");
+  viewerCount = viewer.querySelector(".viewer-count");
+  viewer.querySelector(".viewer-close").addEventListener("click", () => viewer.close());
+  viewer.querySelector(".viewer-prev")?.addEventListener("click", () => step(-1));
+  viewer.querySelector(".viewer-next")?.addEventListener("click", () => step(1));
+  // A click on the dark backdrop closes; a click on the picture or a button doesn't.
+  viewer.addEventListener("click", (event) => { if (event.target === viewer) viewer.close(); });
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
+    if (event.key === "ArrowRight") { event.preventDefault(); step(1); }
+  });
+  let startX = null;
+  viewer.addEventListener("touchstart", (event) => { startX = event.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener("touchend", (event) => {
+    if (startX === null) return;
+    const dx = event.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+  });
+  viewer.addEventListener("close", () => { document.documentElement.classList.remove("viewing"); showOnStage(current); });
+}
+
+function showInViewer(index) {
+  current = (index + shots.length) % shots.length;
+  viewerImage.src = shots[current];
+  if (viewerCount) viewerCount.textContent = `${current + 1} / ${shots.length}`;
+  // Fetch the neighbours so the next turn is instant.
+  [current - 1, current + 1].forEach((i) => { new Image().src = shots[(i + shots.length) % shots.length]; });
+}
+
+function step(direction) { showInViewer(current + direction); }
+
+function openViewer(index) {
+  if (!viewer) buildViewer();
+  showInViewer(index);
+  document.documentElement.classList.add("viewing");
+  viewer.showModal();
+}
+
+if (stageImage) {
+  stageImage.tabIndex = 0;
+  stageImage.setAttribute("role", "button");
+  stageImage.setAttribute("aria-label", "Open screenshot full size");
+  stageImage.addEventListener("click", () => openViewer(current));
+  stageImage.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openViewer(current); }
+  });
+}
 
 // Magic theme: sparkles trail the pointer.
 if (document.body.classList.contains("theme-magic") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

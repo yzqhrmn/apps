@@ -207,6 +207,39 @@ a.dl.mine span, a.dl.mine small { color: inherit; opacity: .85; }
 
 .about { margin: 36px 0 0; font-size: 19px; max-width: 38em; }
 .detail section:not(.hero, .downloads, .gallery) { margin-top: 48px; }
+
+/* Full-size screenshot viewer. */
+.stage img { cursor: zoom-in; }
+.viewing { overflow: hidden; }
+.viewer {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: transparent; color: #fff;
+  display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: center; justify-items: center;
+}
+.viewer:not([open]) { display: none; }
+.viewer::backdrop { background: rgb(0 0 0 / .92); }
+.viewer img { grid-column: 2; max-width: 100%; max-height: calc(100dvh - 72px); width: auto; height: auto; object-fit: contain; border-radius: 8px; }
+.viewer button {
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / .35); background: rgb(0 0 0 / .45); color: #fff;
+  font: 300 34px/1 system-ui, sans-serif; cursor: pointer;
+  display: grid; place-items: center; padding: 0 0 4px;
+}
+.viewer button:hover, .viewer button:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+.viewer-prev { grid-column: 1; grid-row: 1; }
+.viewer-next { grid-column: 3; grid-row: 1; }
+.viewer img { grid-row: 1; }
+.viewer-close { position: fixed; top: 14px; right: 14px; font-size: 22px !important; padding: 0 !important; }
+.viewer-count { position: fixed; bottom: 12px; left: 0; right: 0; margin: 0; text-align: center; font-size: 14px; opacity: .75; }
+@media (max-width: 760px) {
+  .viewer { grid-template-columns: 0 minmax(0, 1fr) 0; }
+  .viewer img { max-height: calc(100dvh - 160px); border-radius: 4px; }
+  .viewer-prev, .viewer-next { position: fixed; bottom: 8px; }
+  .viewer-prev { left: 16px; }
+  .viewer-next { right: 16px; }
+}
+.theme-metro .viewer img, .theme-metro .viewer button { border-radius: 0; }
 .detail h2 { font-size: 26px; margin-bottom: 16px; color: var(--accent); }
 
 .features { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 32px; margin: 0; padding: 0; }
