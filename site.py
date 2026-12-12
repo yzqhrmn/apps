@@ -60,7 +60,12 @@ def versioned(name):
 def font_url():
     apps = load_apps()
     families = ["Tilt Neon", "Share Tech Mono"] + sorted({a["font"] for a in apps} | {a["body_font"] for a in apps if a.get("body_font")})
-    query = "&".join("family=" + family.replace(" ", "+") for family in families)
+    # An app can ask for extra weights of its font, e.g. "font_weights": "300;400;600".
+    weights = {a["font"]: a["font_weights"] for a in apps if a.get("font_weights")}
+    query = "&".join(
+        "family=" + family.replace(" ", "+") + (f":wght@{weights[family]}" if family in weights else "")
+        for family in families
+    )
     return f"https://fonts.googleapis.com/css2?{query}&display=swap"
 
 

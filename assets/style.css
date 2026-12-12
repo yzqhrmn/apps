@@ -395,3 +395,72 @@ html:has(.theme-magic) { background: #0b0820; }
   .theme-magic::after, .theme-magic .hero h1, .lane[data-theme="magic"] .lane-name { animation: none; }
   .theme-magic::after { opacity: .5; }
 }
+
+/* Metro theme: Windows Phone's flat look. Black ground, square accent tiles, light lowercase type,
+   no glow, no rounded corners. Used by apps whose app.json has "theme": "metro". */
+.theme-metro {
+  --bg: #000;
+  --surface: #1f1f1f;
+  --line: #333;
+  --ink: #fff;
+  --muted: #a6a6a6;
+  --on-accent: #fff;
+  background: #000;
+}
+html:has(.theme-metro) { background: #000; }
+.theme-metro::after { display: none; }
+.theme-metro .detail { font-family: var(--app-font), "Segoe UI", sans-serif; }
+.theme-metro .top .brand, .theme-metro .foot { font-family: var(--mono); }
+.theme-metro .back { text-transform: lowercase; color: var(--muted); text-decoration: none; }
+
+.theme-metro .hero img { border-radius: 0; box-shadow: none; }
+.theme-metro .hero h1 { font-weight: 300; letter-spacing: -.02em; text-transform: lowercase; color: #fff; text-shadow: none; }
+.theme-metro .line { font-weight: 300; font-size: 22px; }
+.theme-metro .meta { text-transform: lowercase; }
+
+.theme-metro .dl { border: 0; border-radius: 0; background: var(--accent); color: #fff; transition: transform .1s ease; }
+.theme-metro .dl strong { font-weight: 600; }
+.theme-metro .dl span, .theme-metro .dl small { color: rgb(255 255 255 / .85); }
+.theme-metro a.dl:hover { background: color-mix(in srgb, var(--accent) 85%, #fff); }
+.theme-metro a.dl.mine { background: var(--accent); box-shadow: inset 0 0 0 2px #fff; }
+.theme-metro .dl.off.mine::before, .theme-metro .dl.mine::before { text-transform: lowercase; color: #fff; }
+/* Windows Phone's tilt: a tile pressed sinks a little. */
+.theme-metro a.dl:active, .theme-metro .features li:active, .theme-metro .pager a:active { transform: scale(.97); }
+
+.theme-metro .stage, .theme-metro .thumbs a, .theme-metro .stage img { border-radius: 0; }
+.theme-metro .stage, .theme-metro .thumbs a { border-color: var(--line); background: #0f0f0f; }
+.theme-metro .thumbs a[aria-current] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+
+.theme-metro .about { font-weight: 300; font-size: 20px; }
+.theme-metro .detail h2 { font-weight: 300; font-size: 44px; letter-spacing: -.01em; text-transform: lowercase; color: #fff; }
+
+/* What it does, as a wall of tiles. */
+.theme-metro .features { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.theme-metro .features li { min-height: 170px; padding: 14px 14px 12px; background: var(--accent); display: flex; flex-direction: column; justify-content: flex-end; transition: transform .1s ease; }
+.theme-metro .features li:nth-child(3n+2) { background: color-mix(in srgb, var(--accent) 70%, #000); }
+.theme-metro .features li:nth-child(4n+3) { background: color-mix(in srgb, var(--accent) 80%, #fff); }
+.theme-metro .features h3 { font-weight: 600; font-size: 17px; text-transform: lowercase; }
+.theme-metro .features p { color: rgb(255 255 255 / .88); font-size: 14.5px; line-height: 1.4; }
+
+.theme-metro .steps li::marker { color: var(--accent); font-weight: 600; }
+.theme-metro .sums { font-family: var(--mono); }
+
+.theme-metro .pager a { border: 0; border-radius: 0; background: var(--surface); transition: transform .1s ease; }
+.theme-metro .pager a:hover { box-shadow: none; background: #2b2b2b; }
+.theme-metro .pager span { font-family: var(--app-font), sans-serif; text-transform: lowercase; }
+.theme-metro .pager strong { font-family: var(--app-font), sans-serif; font-weight: 300; font-size: 24px; color: #fff; text-shadow: none; }
+
+/* Its lane on the home page: a flat accent tile with the name in light lowercase. */
+.lane[data-theme="metro"] > a { border: 0; border-radius: 0; background: #000; }
+.lane[data-theme="metro"] .lane-name {
+  background: var(--neon);
+  color: #fff;
+  text-shadow: none;
+  font-weight: 300;
+  text-transform: lowercase;
+  border-bottom: 0;
+}
+.lane[data-theme="metro"] .track img { border-radius: 0; }
+@media (hover: hover) {
+  .lane[data-theme="metro"] > a:hover { box-shadow: 0 0 0 2px var(--neon); }
+}

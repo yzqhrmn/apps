@@ -1,0 +1,85 @@
+{
+  "name": "WindaPhone",
+  "order": 0,
+  "file_label": "WindaPhone",
+  "tagline": "The Windows Phone 8.1 Start screen, on your Android phone.",
+  "description": "WindaPhone is a home screen for Android that brings back the Metro look: a wall of live tiles, the alphabetical app list, and three keys along the bottom. It comes with its own Phone, Messaging, Photos, Music, Weather, News, Alarms and Files, and a keyboard of its own, all drawn the Windows Phone way. It is a fork of Windows Phone Launcher by Gorjan Jovanovski, who built the original shell, apps and design.",
+  "version": "1.0.5",
+  "updated": "2026-12-12",
+  "platforms": [
+    {
+      "id": "android",
+      "requires": "Android 10 or later",
+      "note": "64-bit. Fits nearly every phone.",
+      "url": "https://github.com/yzqhrmn/apps/releases/download/windaphone-v1.0.5/WindaPhone-1.0.5-arm64-v8a.apk",
+      "file": "WindaPhone-1.0.5-arm64-v8a.apk",
+      "size": 33134915,
+      "sha256": "0009772eadc2ea59a778d12b8c70b7d8843e327f3ad86ead0e06199f0f2726ca"
+    },
+    {
+      "id": "android",
+      "requires": "Android 10 or later",
+      "note": "32-bit, for older phones.",
+      "url": "https://github.com/yzqhrmn/apps/releases/download/windaphone-v1.0.5/WindaPhone-1.0.5-armeabi-v7a.apk",
+      "file": "WindaPhone-1.0.5-armeabi-v7a.apk",
+      "size": 31148363,
+      "sha256": "880547de941ed3697a22935787bcc06ef643e19cb242b7816a4c3d21f8acf6a7"
+    }
+  ],
+  "features": [
+    {
+      "title": "Live tiles",
+      "text": "Clock, calendar, weather, news, your camera roll, your contacts' faces, battery, and a System Info tile with CPU, RAM, temperature and storage."
+    },
+    {
+      "title": "Tiles your way",
+      "text": "Hold a tile to move it, tap the chevron to resize it, drop one on another to make a folder. Any colour per tile, or one accent for all."
+    },
+    {
+      "title": "Phone and Messaging",
+      "text": "Favourites, dialer, history and contacts on one panorama, with T9 search and speed dial. Make them the defaults and calls and texts happen here too."
+    },
+    {
+      "title": "Photos",
+      "text": "Every picture newest first, favourites and albums. Swipe between pictures, pinch or double-tap to zoom."
+    },
+    {
+      "title": "A keyboard of its own",
+      "text": "The Windows Phone keyboard with English, Azerbaijani and Russian, on-device dictation, clipboard history and next-word suggestions."
+    },
+    {
+      "title": "Action Center",
+      "text": "Pull down for toggles, sliders and media controls. A task switcher, screen recorder and a navigation bar over other apps."
+    },
+    {
+      "title": "Search everything",
+      "text": "Apps, contacts, messages, settings and files from one box, and anything else goes to the web."
+    },
+    {
+      "title": "Backup",
+      "text": "Save every setting and your whole Start screen to a file or to Google Drive, and bring it back on a new phone."
+    },
+    {
+      "title": "Feels like the phone",
+      "text": "Turnstile page turns, tilting tiles and a vibration for every action, with an animation speed you can set."
+    }
+  ],
+  "setup": [
+    "Download the file for your phone on the phone itself and open it. Nearly every phone takes the 64-bit one.",
+    "If Android asks, allow your browser to install apps.",
+    "Press the Home button and choose WindaPhone, then tap Always.",
+    "Hold the Start key for settings, and swipe left from Start for all your apps."
+  ],
+  "limits": [
+    "The screenshots are from Windows Phone Launcher, the app WindaPhone is built on. Photos, Phone, the System Info tile and the newer settings look the same way but aren't pictured yet.",
+    "Counts and lines on tiles need notification access. On a downloaded app Android hides that switch until you open WindaPhone in Settings, Apps, tap the three dots and choose Allow restricted settings.",
+    "The CPU figure on the System Info tile is how fast the cores are running against their top speed, because Android doesn't let apps read real CPU load.",
+    "This is a test build, so Android will warn that it comes from an unknown source."
+  ],
+  "theme": "metro",
+  "neon": "#a200ff",
+  "font": "Open Sans",
+  "font_weights": "300;400;600",
+  "name_size": "30px",
+  "title_size": "clamp(44px,9vw,80px)"
+}
