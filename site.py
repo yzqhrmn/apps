@@ -189,6 +189,10 @@ def app_page(app, previous, following):
         f'<li><h3>{esc(f["title"])}</h3><p>{esc(f["text"])}</p></li>' for f in app["features"]
     )
     sections = []
+    if app.get("apps"):
+        intro = f"<p class='apps-intro'>{esc(app['apps_intro'])}</p>" if app.get("apps_intro") else ""
+        items = "".join(f"<li><h3>{esc(x['name'])}</h3><p>{esc(x['text'])}</p></li>" for x in app["apps"])
+        sections.append(f"<section><h2>Apps inside</h2>{intro}<ol class='apps-list'>{items}</ol></section>")
     for key, heading, tag in (("setup", "Getting started", "ol"), ("limits", "Good to know", "ul")):
         if app.get(key):
             items = "".join(f"<li>{esc(item)}</li>" for item in app[key])

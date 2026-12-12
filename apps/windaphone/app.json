@@ -81,5 +81,88 @@
   "font": "Open Sans",
   "font_weights": "300;400;600",
   "name_size": "30px",
-  "title_size": "clamp(44px,9vw,80px)"
+  "title_size": "clamp(44px,9vw,80px)",
+  "apps_intro": "WindaPhone brings its own apps, every one drawn in Metro: flat tiles, big lowercase titles and panoramas you swipe through. Most important first.",
+  "apps": [
+    {
+      "name": "Phone",
+      "text": "Favourites, dialer, history and contacts on one panorama. Can be your default dialer, in-call screen included."
+    },
+    {
+      "name": "Messaging",
+      "text": "Your texts as two columns of bubbles. Can be your default messaging app."
+    },
+    {
+      "name": "Keyboard",
+      "text": "The Windows Phone keyboard for every app on the phone, with dictation and suggestions."
+    },
+    {
+      "name": "Action Center",
+      "text": "Notifications, quick toggles, sliders and media controls, pulled down from the top."
+    },
+    {
+      "name": "People",
+      "text": "Your contacts, their cards and an editor, saved to the phone's own address book."
+    },
+    {
+      "name": "Photos",
+      "text": "Every picture, favourites and albums. Swipe between pictures and pinch to zoom."
+    },
+    {
+      "name": "Internet Explorer",
+      "text": "A full-screen browser with tabs, favourites, downloads and history."
+    },
+    {
+      "name": "Music",
+      "text": "Zune's six-section panorama with playlists. Works in Android Auto."
+    },
+    {
+      "name": "Files",
+      "text": "Recent files, folders, select mode and copy and paste."
+    },
+    {
+      "name": "Settings",
+      "text": "Accent colour, wallpaper, tiles and the rest, with its own search."
+    },
+    {
+      "name": "Cortana",
+      "text": "Ask anything with your own AI key, or have her name the song that's playing."
+    },
+    {
+      "name": "Weather",
+      "text": "Today, the week and your other places."
+    },
+    {
+      "name": "News",
+      "text": "Stories from BBC, The Guardian, NPR, The Verge and more."
+    },
+    {
+      "name": "Alarms",
+      "text": "Alarms, stopwatch and countdown. Alarms ring over the lock screen."
+    },
+    {
+      "name": "Calculator",
+      "text": "The phone's calculator, the keypad filling the page."
+    },
+    {
+      "name": "Notepad",
+      "text": "Notes and an archive, with pictures."
+    },
+    {
+      "name": "System Info",
+      "text": "CPU, RAM, temperature and storage, live on its tile."
+    },
+    {
+      "name": "Battery",
+      "text": "Charge, time left and which apps used the most."
+    },
+    {
+      "name": "Solitaire",
+      "text": "Klondike, as the phone had it."
+    },
+    {
+      "name": "Minesweeper",
+      "text": "The classic field, no window around it."
+    }
+  ]
 }
