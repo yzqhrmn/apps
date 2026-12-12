@@ -434,13 +434,12 @@ html:has(.theme-metro) { background: #000; }
 .theme-metro .about { font-weight: 300; font-size: 20px; }
 .theme-metro .detail h2 { font-weight: 300; font-size: 44px; letter-spacing: -.01em; text-transform: lowercase; color: #fff; }
 
-/* What it does, as a Start screen: square tiles in three sizes that turn over like live tiles.
+/* What it does, as a Start screen: tiles in three sizes that turn over like live tiles.
    Each tile's front is its name; it slides up to show the text, holds, and slides back.
-   9 features fill a 4-column wall exactly: one 2x2, four 2x1 and four 1x1. */
+   9 features fill a 6-column, 3-row wall exactly: one 2x2, six 2x1 and two 1x1. */
 .theme-metro .features {
-  --cell: calc((min(100vw - 40px, 860px) - 24px) / 4);
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: var(--cell);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 170px;
   gap: 8px;
 }
 .theme-metro .features li {
@@ -455,10 +454,7 @@ html:has(.theme-metro) { background: #000; }
   --wait: 0s;
 }
 .theme-metro .features li:nth-child(1) { grid-column: span 2; grid-row: span 2; --turn: 11s; --wait: -2s; }
-.theme-metro .features li:nth-child(4),
-.theme-metro .features li:nth-child(5),
-.theme-metro .features li:nth-child(8),
-.theme-metro .features li:nth-child(9) { grid-column: span 2; }
+.theme-metro .features li:not(:nth-child(1), :nth-child(5), :nth-child(6)) { grid-column: span 2; }
 .theme-metro .features li:nth-child(2) { --turn: 8s; --wait: -5s; }
 .theme-metro .features li:nth-child(3) { --turn: 10s; --wait: -1s; }
 .theme-metro .features li:nth-child(4) { --turn: 12s; --wait: -7s; }
@@ -483,21 +479,23 @@ html:has(.theme-metro) { background: #000; }
 .theme-metro .features h3 {
   align-items: flex-end;
   font-weight: 300;
-  font-size: clamp(20px, 2.6vw, 26px);
+  font-size: 22px;
   line-height: 1.1;
   text-transform: lowercase;
   animation-name: tile-front;
 }
-.theme-metro .features li:nth-child(1) h3 { font-size: clamp(30px, 4.6vw, 44px); }
+.theme-metro .features li:nth-child(1) h3 { font-size: 34px; }
 .theme-metro .features p {
   align-items: flex-start;
   color: #fff;
-  font-size: 14.5px;
-  line-height: 1.38;
+  font-size: 14px;
+  line-height: 1.36;
   transform: translateY(100%);
   animation-name: tile-back;
 }
-.theme-metro .features li:nth-child(1) p { font-size: 19px; font-weight: 300; padding: 18px 20px; }
+.theme-metro .features li:nth-child(1) p { font-size: 18px; font-weight: 300; padding: 16px 18px; }
+/* The two small tiles are narrow: slightly smaller text so it fits. */
+.theme-metro .features li:nth-child(5) p, .theme-metro .features li:nth-child(6) p { font-size: 12.5px; line-height: 1.3; padding: 10px 12px; }
 
 @keyframes tile-front {
   0%, 40% { transform: translateY(0); }
@@ -517,9 +515,9 @@ html:has(.theme-metro) { background: #000; }
   .theme-metro .features li:hover p { animation: none; transform: none; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
 }
 
-/* A phone: two columns, the 2x2 and the wide tiles span both, and a little taller for the text. */
+/* A phone: two columns; the 2x2 and the wide tiles span both. */
 @media (max-width: 760px) {
-  .theme-metro .features { --cell: calc((100vw - 48px) / 2); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: calc(var(--cell) * 1.08); }
+  .theme-metro .features { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; }
   .theme-metro .features li:nth-child(1) { grid-row: span 1; }
   .theme-metro .features p { font-size: 13px; line-height: 1.32; padding: 10px 12px; }
   .theme-metro .features li:nth-child(1) p { font-size: 16px; }
