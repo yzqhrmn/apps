@@ -434,13 +434,103 @@ html:has(.theme-metro) { background: #000; }
 .theme-metro .about { font-weight: 300; font-size: 20px; }
 .theme-metro .detail h2 { font-weight: 300; font-size: 44px; letter-spacing: -.01em; text-transform: lowercase; color: #fff; }
 
-/* What it does, as a wall of tiles. */
-.theme-metro .features { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
-.theme-metro .features li { min-height: 170px; padding: 14px 14px 12px; background: var(--accent); display: flex; flex-direction: column; justify-content: flex-end; transition: transform .1s ease; }
+/* What it does, as a Start screen: square tiles in three sizes that turn over like live tiles.
+   Each tile's front is its name; it slides up to show the text, holds, and slides back.
+   9 features fill a 4-column wall exactly: one 2x2, four 2x1 and four 1x1. */
+.theme-metro .features {
+  --cell: calc((min(100vw - 40px, 860px) - 24px) / 4);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: var(--cell);
+  gap: 8px;
+}
+.theme-metro .features li {
+  position: relative;
+  overflow: hidden;
+  /* Clip the sliding faces even while they are on their own compositor layers. */
+  contain: paint;
+  isolation: isolate;
+  background: var(--accent);
+  transition: transform .1s ease;
+  --turn: 9s;
+  --wait: 0s;
+}
+.theme-metro .features li:nth-child(1) { grid-column: span 2; grid-row: span 2; --turn: 11s; --wait: -2s; }
+.theme-metro .features li:nth-child(4),
+.theme-metro .features li:nth-child(5),
+.theme-metro .features li:nth-child(8),
+.theme-metro .features li:nth-child(9) { grid-column: span 2; }
+.theme-metro .features li:nth-child(2) { --turn: 8s; --wait: -5s; }
+.theme-metro .features li:nth-child(3) { --turn: 10s; --wait: -1s; }
+.theme-metro .features li:nth-child(4) { --turn: 12s; --wait: -7s; }
+.theme-metro .features li:nth-child(5) { --turn: 9.5s; --wait: -3s; }
+.theme-metro .features li:nth-child(6) { --turn: 8.5s; --wait: -6s; }
+.theme-metro .features li:nth-child(7) { --turn: 11.5s; --wait: -4s; }
+.theme-metro .features li:nth-child(8) { --turn: 10.5s; --wait: -8s; }
+.theme-metro .features li:nth-child(9) { --turn: 9s; --wait: -2.5s; }
 .theme-metro .features li:nth-child(3n+2) { background: color-mix(in srgb, var(--accent) 70%, #000); }
 .theme-metro .features li:nth-child(4n+3) { background: color-mix(in srgb, var(--accent) 80%, #fff); }
-.theme-metro .features h3 { font-weight: 600; font-size: 17px; text-transform: lowercase; }
-.theme-metro .features p { color: rgb(255 255 255 / .88); font-size: 14.5px; line-height: 1.4; }
+
+/* Both faces fill the tile; the animation moves them together. */
+.theme-metro .features h3,
+.theme-metro .features p {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 12px 14px;
+  display: flex;
+  animation: var(--turn) var(--wait) infinite;
+}
+.theme-metro .features h3 {
+  align-items: flex-end;
+  font-weight: 300;
+  font-size: clamp(20px, 2.6vw, 26px);
+  line-height: 1.1;
+  text-transform: lowercase;
+  animation-name: tile-front;
+}
+.theme-metro .features li:nth-child(1) h3 { font-size: clamp(30px, 4.6vw, 44px); }
+.theme-metro .features p {
+  align-items: flex-start;
+  color: #fff;
+  font-size: 14.5px;
+  line-height: 1.38;
+  transform: translateY(100%);
+  animation-name: tile-back;
+}
+.theme-metro .features li:nth-child(1) p { font-size: 19px; font-weight: 300; padding: 18px 20px; }
+
+@keyframes tile-front {
+  0%, 40% { transform: translateY(0); }
+  47%, 88% { transform: translateY(-100%); }
+  95%, 100% { transform: translateY(0); }
+}
+@keyframes tile-back {
+  0%, 40% { transform: translateY(100%); }
+  47%, 88% { transform: translateY(0); }
+  95%, 100% { transform: translateY(100%); }
+}
+.theme-metro .features h3, .theme-metro .features p { animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+
+/* Pointing at a tile turns it to its text and holds it there. */
+@media (hover: hover) {
+  .theme-metro .features li:hover h3 { animation: none; transform: translateY(-100%); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .theme-metro .features li:hover p { animation: none; transform: none; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+}
+
+/* A phone: two columns, the 2x2 and the wide tiles span both, and a little taller for the text. */
+@media (max-width: 760px) {
+  .theme-metro .features { --cell: calc((100vw - 48px) / 2); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: calc(var(--cell) * 1.08); }
+  .theme-metro .features li:nth-child(1) { grid-row: span 1; }
+  .theme-metro .features p { font-size: 13px; line-height: 1.32; padding: 10px 12px; }
+  .theme-metro .features li:nth-child(1) p { font-size: 16px; }
+}
+
+/* No motion: each tile shows its name over its text, still. */
+@media (prefers-reduced-motion: reduce) {
+  .theme-metro .features li { display: flex; flex-direction: column; justify-content: flex-end; padding: 12px 14px; }
+  .theme-metro .features h3, .theme-metro .features p { position: static; animation: none; transform: none; padding: 0; display: block; }
+  .theme-metro .features h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+}
 
 .theme-metro .steps li::marker { color: var(--accent); font-weight: 600; }
 .theme-metro .sums { font-family: var(--mono); }
