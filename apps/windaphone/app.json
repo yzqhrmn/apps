@@ -4,26 +4,26 @@
   "file_label": "WindaPhone",
   "tagline": "The Windows Phone 8.1 Start screen, on your Android phone.",
   "description": "WindaPhone is a home screen for Android that brings back the Metro look: a wall of live tiles, the alphabetical app list, and three keys along the bottom. It comes with its own Phone, Messaging, Photos, Music, Weather, News, Alarms and Files, and a keyboard of its own, all drawn the Windows Phone way. It is a fork of Windows Phone Launcher by Gorjan Jovanovski, who built the original shell, apps and design.",
-  "version": "1.0.5",
-  "updated": "2026-12-12",
+  "version": "1.0.6",
+  "updated": "2026-12-17",
   "platforms": [
     {
       "id": "android",
       "requires": "Android 10 or later",
       "note": "64-bit. Fits nearly every phone.",
-      "url": "https://github.com/yzqhrmn/apps/releases/download/windaphone-v1.0.5/WindaPhone-1.0.5-arm64-v8a.apk",
-      "file": "WindaPhone-1.0.5-arm64-v8a.apk",
+      "url": "https://github.com/yzqhrmn/apps/releases/download/windaphone-v1.0.6/WindaPhone-1.0.6-arm64-v8a.apk",
+      "file": "WindaPhone-1.0.6-arm64-v8a.apk",
       "size": 33134915,
-      "sha256": "0009772eadc2ea59a778d12b8c70b7d8843e327f3ad86ead0e06199f0f2726ca"
+      "sha256": "c6606cd1d04027992a223a2c5c65a6709341531d2d85718a40c1c8978ea6bb95"
     },
     {
       "id": "android",
       "requires": "Android 10 or later",
       "note": "32-bit, for older phones.",
-      "url": "https://github.com/yzqhrmn/apps/releases/download/windaphone-v1.0.5/WindaPhone-1.0.5-armeabi-v7a.apk",
-      "file": "WindaPhone-1.0.5-armeabi-v7a.apk",
+      "url": "https://github.com/yzqhrmn/apps/releases/download/windaphone-v1.0.6/WindaPhone-1.0.6-armeabi-v7a.apk",
+      "file": "WindaPhone-1.0.6-armeabi-v7a.apk",
       "size": 31148363,
-      "sha256": "880547de941ed3697a22935787bcc06ef643e19cb242b7816a4c3d21f8acf6a7"
+      "sha256": "e1520e96272599c5b195c038f5d83c4487f60f1ddd2d7fa2a4491cbb8c2bd694"
     }
   ],
   "features": [
