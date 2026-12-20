@@ -255,6 +255,13 @@ def build(_args=None):
     (OUT / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</urlset>\n'
     )
+    # llms.txt (llmstxt.org): a plain summary of the site for AI assistants to read.
+    lines = [f"# {SITE_NAME}", "", "> Apps made by Ayaz Valiyev, free to download.", ""]
+    lines += ["## Apps", ""]
+    for app in apps:
+        extra = f" Source code: {app['source']['url']}" if app.get("source") else ""
+        lines.append(f"- [{app['name']}]({SITE_URL}{app['slug']}/): {app['tagline']} {app['description']}{extra}")
+    (OUT / "llms.txt").write_text("\n".join(lines) + "\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
     (OUT / ".nojekyll").touch()
     print(f"Built {len(apps)} apps into {OUT}")
