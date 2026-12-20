@@ -246,6 +246,16 @@ def build(_args=None):
         f'<main class="intro"><h1>Nothing here.</h1><p><a href="{SITE_URL}">Back to all apps</a></p></main>',
     )
     (OUT / "404.html").write_text(missing)
+    # So search engines find every app page, not only the ones the home page leads them to.
+    urls = [SITE_URL] + [f"{SITE_URL}{app['slug']}/" for app in apps]
+    entries = "".join(
+        f"<url><loc>{u}</loc><lastmod>{a}</lastmod></url>"
+        for u, a in zip(urls, [max(app["updated"] for app in apps)] + [app["updated"] for app in apps])
+    )
+    (OUT / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</urlset>\n'
+    )
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n")
     (OUT / ".nojekyll").touch()
     print(f"Built {len(apps)} apps into {OUT}")
 
