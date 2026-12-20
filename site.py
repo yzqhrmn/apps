@@ -202,6 +202,8 @@ def app_page(app, previous, following):
         for p in app["platforms"] if p.get("sha256")
     )
     checksums = f"<details class='sums'><summary>File checksums (SHA-256)</summary><dl>{hashes}</dl></details>" if hashes else ""
+    src = app.get("source")
+    source = f' · <a href="{esc(src['url'])}">Source code</a> ({esc(src['license'])})' if src else ""
     body_font = f";--body-font:'{esc(app['body_font'])}'" if app.get("body_font") else ""
     body = f"""<main class="detail" style="--accent:{esc(app['neon'])};--app-font:'{esc(app['font'])}';--title-size:{esc(app['title_size'])}{body_font}">
   <a class="back" href="../">← All apps</a>
@@ -210,7 +212,7 @@ def app_page(app, previous, following):
     <div>
       <h1>{esc(app['name'])}</h1>
       <p class="line">{esc(app['tagline'])}</p>
-      <p class="meta">Version {esc(app['version'])} · Updated {esc(format_date(app['updated']))}</p>
+      <p class="meta">Version {esc(app['version'])} · Updated {esc(format_date(app['updated']))}{source}</p>
     </div>
   </section>
   <section class="downloads" aria-label="Downloads">{''.join(download(p) for p in app['platforms'])}</section>

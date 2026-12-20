@@ -164,5 +164,9 @@
       "name": "Minesweeper",
       "text": "The classic field, no window around it."
     }
-  ]
+  ],
+  "source": {
+    "url": "https://github.com/yzqhrmn/windaphone",
+    "license": "free software, GPL-3.0"
+  }
 }
