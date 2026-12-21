@@ -3,17 +3,17 @@
   "order": 2,
   "tagline": "Your news, typeset as a real newspaper for foldable phones.",
   "description": "The Daily Fold collects the news from the sources you choose and prints it like a real paper, with columns, headlines and photographs. Open your foldable and read a two-page spread; turn pages with a paper curl. The front pages tease the most interesting stories from every section, then each story follows in full, section by section, in the order you set. With Kindle mode, the same paper goes to a Kindle or any e-reader on your Wi-Fi.",
-  "version": "1.4",
-  "updated": "2026-12-19",
+  "version": "1.4.1",
+  "updated": "2026-12-21",
   "platforms": [
     {
       "id": "android",
       "requires": "Android 10 or later. Made for foldables, works on any phone",
-      "url": "https://github.com/yzqhrmn/apps/releases/download/daily-fold-v1.4/DailyFold-1.4-android.apk",
-      "file": "DailyFold-1.4-android.apk",
-      "size": 7824172,
-      "sha256": "cbd352d7badce3544817baaf65af57596e88213dfe7255576abeea3c4ab6f9cc",
-      "note": "Updating from 1.3? Uninstall it first: 1.4 is signed with a new key, so Android won't install it over the old one."
+      "url": "https://github.com/yzqhrmn/apps/releases/download/daily-fold-v1.4.1/DailyFold-1.4.1-android.apk",
+      "file": "DailyFold-1.4.1-android.apk",
+      "size": 7840556,
+      "sha256": "da9949323de41794922a445088de807b4a6bbed9efb25e15f501dd8f1de2d37a",
+      "note": "Updating from 1.3? Uninstall it first: 1.4 and later are signed with a new key, so Android won't install them over 1.3. Updating from 1.4 works as usual."
     }
   ],
   "features": [
@@ -35,7 +35,7 @@
     },
     {
       "title": "Kindle mode",
-      "text": "Read the paper on a Kindle or any e-reader on the same Wi-Fi: open the address the phone shows in the e-reader's browser. Clean pages, pictures in grey, and any site you send from the phone opens on the Kindle."
+      "text": "Read the paper on a Kindle or any e-reader on the same Wi-Fi: open the address the phone shows in the e-reader's browser. Clean pages with pictures in grey. Search or browse on the phone, tap Send to Kindle, and the page opens on the Kindle."
     },
     {
       "title": "Favorites and archive",
